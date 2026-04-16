@@ -1,0 +1,20 @@
+[project]
+name = "postgres-ie-similarity-search"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=3.0.2",
+    "psycopg[binary]>=3.3.3",
+    "python-dotenv>=1.2.2",
+    "tqdm>=4.67.3",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.2.0",
+    "jupyterlab>=4.5.6",
+    "pytest>=9.0.3",
+    "ruff>=0.15.11",
+]
