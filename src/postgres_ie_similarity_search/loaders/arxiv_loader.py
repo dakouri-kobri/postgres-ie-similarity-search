@@ -39,14 +39,32 @@ def _safe_date(value: str | None) -> str | None:
     return value[:10]
 
 
-def iter_jsonl_records(path: Path, limit: int | None = None) -> Iterator[dict]:
-    with path.open("r", encoding="utf-8") as file:
+def iter_records(path: Path, limit: int | None = None) -> Iterator[dict]:
+    with path.open("r", encoding="utf-8-sig") as file:
+        if path.suffix.lower() == ".json":
+            data = json.load(file)
+
+            if isinstance(data, dict):
+                yield data
+                return
+
+            if not isinstance(data, list):
+                raise ValueError(f"Unsupported JSON structure in {path}")
+
+            for index, record in enumerate(data):
+                if limit is not None and index >= limit:
+                    break
+                yield record
+            return
+
         for index, line in enumerate(file):
             if limit is not None and index >= limit:
                 break
+
             line = line.strip()
             if not line:
                 continue
+
             yield json.loads(line)
 
 
@@ -66,7 +84,7 @@ def normalize_record(record: dict) -> tuple:
         json.dumps(record.get("versions", [])),
         _safe_date(record.get("update_date")),
         json.dumps(record.get("authors_parsed", [])),
-        None,  # embeddings can be added later
+        None,
     )
 
 
@@ -81,7 +99,7 @@ def load_records(
 
     with conn.cursor() as cur:
         for record in tqdm(
-            iter_jsonl_records(dataset_path, limit=limit),
+            iter_records(dataset_path, limit=limit),
             desc="Loading arXiv records",
         ):
             batch.append(normalize_record(record))
