@@ -1,7 +1,11 @@
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12"]
+build-backend = "uv_build"
+
 [project]
 name = "postgres-ie-similarity-search"
 version = "0.1.0"
-description = "Add your description here"
+description = "A project for information extraction and similarity search on scientific papers with PostgreSQL and pgvector."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -18,3 +22,6 @@ dev = [
     "pytest>=9.0.3",
     "ruff>=0.15.11",
 ]
+
+[project.scripts]
+postgres-ie-similarity-search = "postgres_ie_similarity_search.cli:main"
