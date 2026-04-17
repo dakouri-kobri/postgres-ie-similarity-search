@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 
-from sql_utils import project_root
+from postgres_ie_similarity_search.sql_utils import project_root
 from postgres_ie_similarity_search.config import settings
 from postgres_ie_similarity_search.db import get_connection, run_sql_file
 from postgres_ie_similarity_search.loaders.arxiv_loader import load_records

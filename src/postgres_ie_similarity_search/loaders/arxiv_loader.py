@@ -27,7 +27,7 @@ INSERT INTO arxiv_papers (
 VALUES (
     %s, %s, %s, %s, %s,
     %s, %s, %s, %s, %s,
-    %s, %s::jsonb, %s, %s::jsonb, %s
+    %s, %s::jsonb, %s, %s::jsonb, %s::vector
 )
 ON CONFLICT (id) DO NOTHING;
 """
@@ -84,7 +84,7 @@ def normalize_record(record: dict) -> tuple:
         json.dumps(record.get("versions", [])),
         _safe_date(record.get("update_date")),
         json.dumps(record.get("authors_parsed", [])),
-        None,
+        _to_vector_literal(record.get("embedding")),
     )
 
 
@@ -116,3 +116,11 @@ def load_records(
             total_inserted += len(batch)
 
     return total_inserted
+
+
+def _to_vector_literal(values: list[float] | None) -> str | None:
+    if values is None:
+        return None
+    if not isinstance(values, list):
+        raise ValueError("Embedding must be a list of numbers or None.")
+    return "[" + ",".join(str(float(v)) for v in values) + "]"
