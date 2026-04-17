@@ -9,6 +9,7 @@ description = "A project for information extraction and similarity search on sci
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "matplotlib>=3.10.8",
     "pandas>=3.0.2",
     "psycopg[binary]>=3.3.3",
     "python-dotenv>=1.2.2",
