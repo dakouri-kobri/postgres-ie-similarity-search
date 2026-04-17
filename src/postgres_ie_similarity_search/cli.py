@@ -1,12 +1,13 @@
 import argparse
 from pathlib import Path
 
+from sql_utils import project_root
 from postgres_ie_similarity_search.config import settings
 from postgres_ie_similarity_search.db import get_connection, run_sql_file
 from postgres_ie_similarity_search.loaders.arxiv_loader import load_records
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-SQL_DIR = PROJECT_ROOT / "sql"
+
+SQL_DIR = project_root() / "sql"
 
 
 def init_db() -> None:
